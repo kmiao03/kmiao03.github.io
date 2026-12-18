@@ -1,0 +1,34 @@
+---
+layout: base.njk
+permalink: /blog/
+title: Blog
+blog: true
+description: Notes on computing, research and reading.
+---
+{% from "icons.njk" import icon %}
+<div class="reading archive">
+  <div class="section-title">
+    <h1>Blog</h1>
+    <a href="/rss.xml">{{ icon('rss') }} RSS</a>
+  </div>
+  <p>{{ description | escape }}</p>
+  <div class="tools">
+    <label class="search" hidden>{{ icon('search') }}<input type="search" aria-label="Search posts" placeholder="Search posts" autocomplete="off"></label>
+    <nav class="tags" aria-label="Filter by tag">
+      <a href="/blog/" aria-current="true" data-tag="">All <span>{{ posts.length }}</span></a>
+      {% for tag in posts | topics %}<a href="#{{ tag.name | hash }}" data-tag="{{ tag.name | escape }}">{{ tag.name | escape }} <span>{{ tag.count }}</span></a>{% endfor %}
+    </nav>
+  </div>
+  <div class="results" aria-live="polite">
+    {% for item in posts %}
+    <article data-tags="{{ item.tags | json | escape }}" data-text="{{ item.text | escape }}">
+      <div class="meta"><time datetime="{{ item.date }}">{{ item.date | prettyDate }}</time> · {{ item.minutes }} min read</div>
+      <h2 lang="{{ item.lang }}"><a href="{{ item.path }}">{{ item.title | escape }} {{ icon('arrow',22) }}</a></h2>
+      <p lang="{{ item.lang }}">{{ item.description | escape }}</p>
+      <div class="topics">{% for tag in item.tags %}<a href="#{{ tag | hash }}">#{{ tag | escape }}</a>{% endfor %}</div>
+    </article>
+    {% endfor %}
+    <div id="no-results" {% if posts.length %}hidden{% endif %}>No matching posts. <a href="/blog/">Show all posts</a></div>
+  </div>
+</div>
+<script src="/assets/archive.js" defer></script>

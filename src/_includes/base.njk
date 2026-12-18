@@ -1,0 +1,51 @@
+{% from "icons.njk" import icon %}
+{% set titleText = post.title if post else title %}
+{% set summary = post.description if post else (description or site.description) %}
+<!doctype html>
+<html lang="{{ post.lang or 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if titleText %}{{ titleText | escape }} · {% endif %}{{ site.name }}</title>
+  <meta name="description" content="{{ summary | escape }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  <link rel="icon" href="/assets/kexuan.jpg" type="image/jpeg">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.name }}’s blog" href="/rss.xml">
+  <meta property="og:title" content="{{ (titleText or site.name) | escape }}">
+  <meta property="og:type" content="{{ 'article' if post else 'website' }}">
+  <meta property="og:description" content="{{ summary | escape }}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <meta property="og:image" content="{{ site.url }}/assets/kexuan.jpg">
+  <meta property="og:image:alt" content="{{ site.name }}">
+  <meta name="twitter:card" content="summary">
+  <link rel="preload" href="/assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    try {
+      const mode = localStorage.getItem('theme');
+      if (mode === 'dark' || (!mode && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead wrap" lang="en">
+    <nav aria-label="Main">
+      <a href="/" {% if home %}aria-current="page"{% endif %}>About</a>
+      <a href="/#research">Research</a>
+      <a href="/#work">Work</a>
+      <a href="/blog/" {% if blog %}aria-current="page"{% endif %}>Blog</a>
+    </nav>
+    <button class="theme" hidden type="button" aria-label="Toggle dark mode">{{ icon('moon', 21) }}{{ icon('sun', 21) }}</button>
+  </header>
+  <main id="main">{{ content | safe }}</main>
+  <footer class="wrap" lang="en">
+    <span>© {{ year }} {{ site.name }}</span>
+    <a href="mailto:{{ site.email }}">Email</a>
+    <a href="/rss.xml">RSS</a>
+  </footer>
+</body>
+</html>

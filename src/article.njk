@@ -1,0 +1,34 @@
+---
+layout: base.njk
+pagination:
+  data: posts
+  size: 1
+  alias: post
+permalink: "{{ post.path }}"
+blog: true
+---
+{% from "icons.njk" import icon %}
+{% set zh = post.lang == 'zh-CN' %}
+<div class="reading article">
+  <a class="back" href="/blog/">{{ icon('back') }} {{ '所有文章' if zh else 'All posts' }}</a>
+  <article>
+    <header>
+      <h1>{{ post.title | escape }}</h1>
+      <div class="meta">
+        <time datetime="{{ post.date }}">{{ post.date | prettyDate }}</time> · {{ post.minutes }} {{ '分钟阅读' if zh else 'min read' }}
+        {% for tag in post.tags %}<a href="/blog/#{{ tag | hash }}">#{{ tag | escape }}</a>{% endfor %}
+      </div>
+    </header>
+    <div class="prose">{{ post.html | safe }}</div>
+  </article>
+  <section id="comments" data-api="https://api.github.com/repos/{{ site.repo }}/issues/{{ post.id }}/comments">
+    <div class="section-title">
+      <h2>{{ '评论' if zh else 'Comments' }}</h2>
+      <a href="https://github.com/{{ site.repo }}/issues/{{ post.id }}#issuecomment-new">{{ '在 GitHub 上留言' if zh else 'Comment on GitHub' }} {{ icon('external',16) }}</a>
+    </div>
+    <p role="status">{{ '在 GitHub 上查看评论或参与讨论。' if zh else 'Read or join the conversation on GitHub.' }}</p>
+    <div class="replies"></div>
+    <button class="more" type="button" hidden>{{ '加载更多' if zh else 'Show more comments' }}</button>
+  </section>
+</div>
+<script src="/assets/comments.js" defer></script>

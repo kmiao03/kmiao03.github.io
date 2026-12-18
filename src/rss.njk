@@ -1,0 +1,22 @@
+---
+permalink: /rss.xml
+---
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>{{ site.name }} · Blog</title>
+  <link>{{ site.url }}/blog/</link>
+  <atom:link href="{{ site.url }}/rss.xml" rel="self" type="application/rss+xml" />
+  <description>{{ site.description | escape }}</description>
+  {% for item in posts %}
+  <item>
+    <title>{{ item.title | escape }}</title>
+    <link>{{ site.url }}{{ item.path }}</link>
+    <guid isPermaLink="true">{{ site.url }}{{ item.path }}</guid>
+    <pubDate>{{ item.date | rssDate }}</pubDate>
+    <description>{{ item.description | escape }}</description>
+    {% for tag in item.tags %}<category>{{ tag | escape }}</category>{% endfor %}
+  </item>
+  {% endfor %}
+</channel>
+</rss>

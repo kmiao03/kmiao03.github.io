@@ -1,0 +1,21 @@
+{
+  "name": "Kexuan Miao",
+  "description": "I study Computing Science at the University of Alberta. I’m interested in systems programming, AI infrastructure and LLM research.",
+  "url": "https://kmiao03.github.io",
+  "github": "https://github.com/kmiao03",
+  "repo": "kmiao03/kmiao03.github.io",
+  "linkedin": "https://www.linkedin.com/in/kexuan-miao",
+  "email": "kmiao@ualberta.ca",
+  "interests": "Systems programming, AI infrastructure and LLM research.",
+  "publications": [],
+  "experience": [
+    {
+      "name": "Stripe", "role": "Software Engineering Intern", "dates": "Jun – Aug 2026",
+      "detail": "I built a checkout option that lets donors cover processing fees for nonprofits."
+    },
+    {
+      "name": "VecML", "role": "Software Engineering Intern", "dates": "May 2025 – Feb 2026",
+      "detail": "I extended an in-memory key-value store in C++17 and built a SIEM backend for log ingestion and real-time threat detection."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "kmiao03.github.io",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "eleventy --serve",
+    "build": "eleventy",
+    "test": "node --test",
+    "sync": "node scripts/sync.js"
+  },
+  "dependencies": {
+    "@11ty/eleventy": "3.1.8",
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource-variable/newsreader": "5.3.1",
+    "highlight.js": "11.13.0",
+    "markdown-it": "15.1.0",
+    "sanitize-html": "2.19.0"
+  }
+}

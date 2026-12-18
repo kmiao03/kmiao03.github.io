@@ -1,0 +1,60 @@
+---
+layout: base.njk
+home: true
+---
+{% from "icons.njk" import icon %}
+<div class="wrap intro">
+  <div class="bio">
+    <h1>{{ site.name }}</h1>
+    <p>I study Computing Science at the <a href="https://www.ualberta.ca/en/computing-science/index.html">University of Alberta</a> in Edmonton, Canada. I’m looking for a full-time software engineering role and open to research collaborations.</p>
+    <div class="contacts">
+      <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+      <a href="{{ site.github }}">GitHub</a>
+      <a href="{{ site.linkedin }}">LinkedIn</a>
+    </div>
+  </div>
+  <img class="portrait" width="460" height="460" src="/assets/kexuan.jpg" alt="Kexuan Miao" fetchpriority="high">
+</div>
+<div class="wrap sections">
+  <section id="research">
+    <h2>Research interests</h2>
+    <p>{{ site.interests | escape }}</p>
+  </section>
+  {% if site.publications.length %}
+  <section id="publications">
+    <h2>Publications</h2>
+    {% for paper in site.publications %}
+      <article class="entry">
+        <h3><a href="{{ paper.url | escape }}">{{ paper.title | escape }} {{ icon('external',16) }}</a></h3>
+        <p>{{ paper.authors | escape }} · {{ paper.venue | escape }}</p>
+        <time>{{ paper.year }}</time>
+        {% if paper.code %}<a href="{{ paper.code | escape }}">Code {{ icon('external',14) }}</a>{% endif %}
+      </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+  <section id="work">
+    <h2>Experience</h2>
+    {% for item in site.experience %}
+    <article class="entry">
+      <h3>{{ item.name }} <span>{{ item.role }}</span></h3>
+      <span class="when">{{ item.dates }}</span>
+      <p>{{ item.detail }}</p>
+    </article>
+    {% endfor %}
+  </section>
+  <section id="icpc">
+    <h2>Competitive programming</h2>
+    <p>I competed in ICPC for four years and qualified for the North America Championship in 2023, 2024 and 2025. <a href="{{ site.github }}/competitive-programming-archive">Contest archive {{ icon('external',15) }}</a></p>
+  </section>
+  <section id="writing">
+    <div class="section-title"><h2>Recent writing</h2><a href="/blog/">All posts {{ icon('arrow') }}</a></div>
+    {% for item in posts %}
+      {% if loop.index <= 4 %}
+      <a class="recent" href="{{ item.path }}"><time datetime="{{ item.date }}">{{ item.date | prettyDate }}</time><span lang="{{ item.lang }}">{{ item.title | escape }}</span></a>
+      {% endif %}
+    {% else %}
+      <p>No public posts yet.</p>
+    {% endfor %}
+  </section>
+</div>
