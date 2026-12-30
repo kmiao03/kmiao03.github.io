@@ -16,9 +16,10 @@
   <meta property="og:description" content="{{ summary | escape }}">
   <meta property="og:site_name" content="{{ site.name }}">
   <meta property="og:url" content="{{ site.url }}{{ page.url }}">
-  <meta property="og:image" content="{{ site.url }}/assets/kexuan.jpg">
-  <meta property="og:image:alt" content="{{ site.name }}">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="{{ site.url }}{{ post.cover.src or '/assets/kexuan.jpg' }}">
+  <meta property="og:image:alt" content="{{ (post.cover.alt or site.name) | escape }}">
+  <meta name="twitter:card" content="{{ 'summary_large_image' if post.cover else 'summary' }}">
+  <meta name="theme-color" content="#faf9f5">
   <link rel="preload" href="/assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <script>
@@ -33,7 +34,15 @@
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead wrap" lang="en">
-    <nav aria-label="Main">
+    <a class="signature" href="/" translate="no">
+      <svg viewBox="0 0 11 10" width="32" height="30" aria-hidden="true" fill="currentColor">
+        <path d="M0 0h2v4h1V3h1V2h1V1h1V0h2v2H7v1H6v1H5v2h1v1h1v1h1v2H6V9H5V8H4V7H3V6H2v4H0z"/>
+        <path fill="var(--accent)" d="M9 8h2v2H9z"/>
+      </svg>
+      {{ site.name }}
+    </a>
+    <button type="button" hidden class="menu" aria-controls="navigation" aria-expanded="false">Menu</button>
+    <nav aria-label="Main" id="navigation">
       <a href="/" {% if home %}aria-current="page"{% endif %}>About</a>
       <a href="/#research">Research</a>
       <a href="/#work">Work</a>

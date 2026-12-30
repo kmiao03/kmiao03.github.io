@@ -13,19 +13,24 @@ description: Notes on computing, research and reading.
   </div>
   <p>{{ description | escape }}</p>
   <div class="tools">
-    <label class="search" hidden>{{ icon('search') }}<input type="search" aria-label="Search posts" placeholder="Search posts" autocomplete="off"></label>
+    <label class="search" hidden>{{ icon('search') }}<input type="search" name="q" aria-label="Search posts" placeholder="Search posts…" autocomplete="off"></label>
     <nav class="tags" aria-label="Filter by tag">
       <a href="/blog/" aria-current="true" data-tag="">All <span>{{ posts.length }}</span></a>
-      {% for tag in posts | topics %}<a href="#{{ tag.name | hash }}" data-tag="{{ tag.name | escape }}">{{ tag.name | escape }} <span>{{ tag.count }}</span></a>{% endfor %}
+      {% for tag in posts | topics %}<a href="#{{ tag.name | hash }}" data-tag="{{ tag.name | escape }}">{{ 'General' if tag.name == 'blog' else tag.name | escape }} <span>{{ tag.count }}</span></a>{% endfor %}
     </nav>
   </div>
   <div class="results" aria-live="polite">
     {% for item in posts %}
     <article data-tags="{{ item.tags | json | escape }}" data-text="{{ item.text | escape }}">
+      <div>
       <div class="meta"><time datetime="{{ item.date }}">{{ item.date | prettyDate }}</time> · {{ item.minutes }} min read</div>
-      <h2 lang="{{ item.lang }}"><a href="{{ item.path }}">{{ item.title | escape }} {{ icon('arrow',22) }}</a></h2>
+      <h2 lang="{{ item.lang }}"><a href="{{ item.path }}">{{ item.title | escape }}</a></h2>
       <p lang="{{ item.lang }}">{{ item.description | escape }}</p>
-      <div class="topics">{% for tag in item.tags %}<a href="#{{ tag | hash }}">#{{ tag | escape }}</a>{% endfor %}</div>
+      <div class="topics">{% for tag in item.tags %}{% if tag != 'blog' %}<a href="#{{ tag | hash }}">#{{ tag | escape }}</a>{% endif %}{% endfor %}</div>
+      </div>
+      {% if item.cover %}
+        <a href="{{ item.path }}" tabindex="-1" aria-hidden="true">{% set cover = item.cover %}{% include "cover.njk" %}</a>
+      {% endif %}
     </article>
     {% endfor %}
     <div id="no-results" {% if posts.length %}hidden{% endif %}>No matching posts. <a href="/blog/">Show all posts</a></div>

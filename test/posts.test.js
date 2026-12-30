@@ -8,6 +8,22 @@ const intro = {
   tags: ['blog'], body: readFileSync('backup/博客简介.md', 'utf8'),
 };
 
+test('cover and summary are optional and cannot inject arbitrary image URLs', () => {
+  const post = renderPost({ ...intro, body: '<!-- cover: chip8 -->\n<!-- summary: Try A & B -->\n\nBody' });
+  assert.equal(post.cover.src, '/assets/chip8.png');
+  assert.equal(post.description, 'Try A & B');
+  assert.equal(post.text, 'Body');
+  assert.ok(!renderPost({ ...intro, body: '<!-- cover: unknown -->\nIntro' }).cover);
+  assert.ok(!renderPost({ ...intro, body: '<!-- cover: https://example.com/img -->\nIntro' }).cover);
+});
+
+test('anchors are unique for repeated labels and handle non-Latin text and inline markup', () => {
+  const post = renderPost({ ...intro, body: '## 你好\n\n### *Hello*\n\n### Hello\n\n## Hello 2' });
+  assert.deepEqual(post.sections.map(section => section.id),
+    ['section-你好', 'section-hello', 'section-hello-2', 'section-hello-2-2']);
+  for (const section of post.sections) assert.ok(post.html.includes('id="' + section.id + '"'));
+});
+
 test('the original article keeps its link, photo, Markdown and reading list', () => {
   const post = renderPost(intro);
   assert.equal(post.path, '/post/bo-ke-jian-jie.html');

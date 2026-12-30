@@ -19,6 +19,10 @@ The language defaults to Chinese for posts containing Han characters and English
 
 Readers can see replies beneath a post and sign in to GitHub to comment on its source issue. If the public API is unavailable, the link to the thread still works. Only open posts by the site owner with the `blog` label enter the archive.
 
+### Optional covers and excerpts
+
+After any language marker, add `<!-- cover: chip8 -->` on its own line to use the emulator artwork. New covers need an entry in the `covers` map in `lib/posts.js` and an image in `src/assets`. Follow the cover line with an optional `<!-- summary: A short description goes here. -->` of up to 155 characters. You can use a summary without a cover. Otherwise the first paragraph supplies the excerpt.
+
 ## Update the homepage
 
 - Change the bio and links in [src/index.njk](src/index.njk).
