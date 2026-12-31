@@ -15,7 +15,14 @@ export default function (config) {
   }
   config.addWatchTarget('./backup/');
   config.addWatchTarget('./.cache/posts.json');
-  config.addFilter('prettyDate', value => englishDate.format(new Date(value)));
+  // Preserve the source's calendar day even when the UTC day differs.
+  const prettyDate = value => englishDate.format(new Date(value.slice(0, 10)));
+  config.addFilter('prettyDate', prettyDate);
+  config.addFilter('articleDate', value => {
+    const day = prettyDate(value);
+    const time = value.match(/T(\d\d:\d\d):\d\d([+-]\d\d:\d\d)$/);
+    return time ? day + ' · ' + time[1] + ' UTC' + time[2] : day;
+  });
   config.addFilter('rssDate', value => new Date(value).toUTCString());
   config.addFilter('topics', topics);
   config.addFilter('writingFeed', writingFeed);

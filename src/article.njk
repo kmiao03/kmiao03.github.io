@@ -16,7 +16,7 @@ blog: true
       <a class="back" href="/blog/">{{ icon('back') }} {{ '所有文章' if zh else 'All posts' }}</a>
       <h1>{{ post.title | escape }}</h1>
       <div class="meta">
-        <time datetime="{{ post.date }}">{{ post.date | prettyDate }}</time>
+        <time datetime="{{ post.date }}">{{ post.date | articleDate }}</time>
         <span>{{ post.minutes }} {{ '分钟阅读' if zh else 'min read' }}</span>
         {% for tag in post.tags %}{% if tag != 'blog' %}<a href="/blog/#{{ tag | hash }}">#{{ tag | escape }}</a>{% endif %}{% endfor %}
       </div>

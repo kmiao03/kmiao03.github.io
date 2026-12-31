@@ -90,3 +90,21 @@ test('fails on API errors instead of publishing an empty or partial archive', as
   await assert.rejects(fetchPosts({ fetchImpl: () => new Response(null, { status: 403 }) }), /page 1.*403/);
   await assert.rejects(fetchPosts({ fetchImpl: () => Response.json({}) }), /Invalid GitHub issues/);
 });
+
+test('uses original publication time for archives, orders by instant and ignores markers in prose', async () => {
+  const stamp = '2023-11-12T01:14:54+08:00';
+  const line = '<!-- published: ' + stamp + ' -->\r\n';
+  const body = '<!-- summary: Test -->\r\nText';
+  const posts = await fetchPosts({ fetchImpl: () => Response.json([
+    issue(3, { body: '<!-- lang: en -->\r\n' + line + body }),
+    issue(4, { created_at: '2023-11-11T18:00:00Z' }),
+    issue(5, { body: 'Quoted example\n' + line }),
+  ]) });
+  assert.deepEqual(posts.map(p => p.id), [5, 4, 3]);
+  assert.equal(posts[2].date, stamp);
+  assert.equal(posts[2].body, body);
+  assert.equal(posts[0].date, issue(5).created_at);
+  await assert.rejects(fetchPosts({ fetchImpl: () => Response.json([
+    issue(6, { body: line.replace('11-12', '02-31') }),
+  ]) }), /Invalid publication time/);
+});

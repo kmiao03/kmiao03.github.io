@@ -58,3 +58,10 @@ Run `npm test` and `npm run build` to check the project and generate `_site/`. A
 ## GitHub profile
 
 [The profile repository](https://github.com/kmiao03/kmiao03) reads [writing.json](https://kmiao03.github.io/writing.json) hourly. Each item has `title`, `date`, `url` and `lang`. Entries are newest first. On the first rollout deploy the site first, then enable the profile workflow. No cross-repository write token is required.
+
+### Migrating older posts
+
+Place an optional `<!-- published: 2023-11-12T01:14:54+08:00 -->` on its own line
+after the language marker and before the cover or summary. Include seconds and a numeric
+UTC offset. The site displays the original local date, sorts by the publication instant,
+and converts that instant to GMT in RSS. Without the marker it uses GitHub creation time.
