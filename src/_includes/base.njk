@@ -29,6 +29,11 @@
     } catch {}
   </script>
   <link rel="stylesheet" href="/assets/site.css">
+  {% if post.webshop %}
+  <link rel="stylesheet" href="/assets/webshop/reader.css">
+  <link rel="alternate" hreflang="{{ post.lang }}" href="{{ site.url }}{{ post.path }}">
+  <link rel="alternate" hreflang="{{ 'en' if post.lang == 'zh-CN' else 'zh-CN' }}" href="{{ site.url }}{{ post.alternate }}">
+  {% endif %}
   <script src="/assets/site.js" defer></script>
 </head>
 <body id="top">

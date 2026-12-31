@@ -1,0 +1,31 @@
+{
+  "folder": "https://drive.google.com/drive/folders/1liZmB1J38yY_zsokJAxRfN8xVO1B_YmD",
+  "files": {
+    "search_il_checkpoint_800.zip": {
+      "name": "search_il_checkpoint_800.zip",
+      "url": "https://drive.google.com/file/d/1Odou37L8V-7qJ3ne9mUncnuvnTqI8Ssd/view",
+      "bytes": 1534694972,
+      "sha256": "7b1d8a1bc3faf2a6ce0daf168f2b3f8ca77f88229cf2dbd7b650cf5eb50b190c",
+      "mtime_utc": "2026-12-31T04:27:13.490541+00:00"
+    },
+    "choice_il_epoch9.pth": {
+      "name": "choice_il_epoch9.pth",
+      "url": "https://drive.google.com/file/d/1WUb3yJO14dRaWkezU22CH1XIQo-_wvNm/view",
+      "bytes": 449452759,
+      "sha256": "e05310f52002f4523ed7867fbb8a86179830310fa54aa8f73b94cd2c5b4ec5a0",
+      "mtime_utc": "2026-12-31T04:27:03.817867+00:00"
+    }
+  },
+  "mtime_note": "Local file time after receipt, UTC. Not the original training time.",
+  "trainer_state_path": "checkpoint-800/trainer_state.json",
+  "trainer_state_sha256": "287540ced83d0aa315ef44c8956aa643df43f520b437da5eafb16c4c80a86981",
+  "settings_source": "checkpoint-800/training_args.bin (scalar pickle opcodes, no model deserialization)",
+  "settings": {
+    "per_device_train_batch_size": 4,
+    "per_device_eval_batch_size": 4,
+    "gradient_accumulation_steps": 1,
+    "dataloader_drop_last": false,
+    "max_steps": -1,
+    "num_train_epochs": 10
+  }
+}

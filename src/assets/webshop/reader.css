@@ -1,0 +1,57 @@
+.picker,.clicks figcaption{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.prose>details{color:var(--muted);font:400 .94rem/1.8 var(--sans);letter-spacing:0}
+.prose>details>summary{cursor:pointer;width:fit-content;min-height:32px;line-height:32px}
+.prose>details>summary::marker{color:var(--accent)}
+.prose>details>summary:is(:hover,:focus-visible){color:var(--link)}
+.prose>details>p{padding-left:1.2em;margin:.5em 0 0}
+.prose>details a{color:var(--link)}
+.lead h1:lang(zh-CN){clear:both;word-break:keep-all;text-wrap:wrap;overflow-wrap:anywhere}
+.prose figure{margin-inline:0}
+.subnav summary{cursor:pointer;font-weight:500;color:var(--muted);padding:7px 0}
+.subnav summary:hover{color:var(--link)}
+.subnav[open] {max-height:calc(100dvh - 330px);overflow:auto}
+.prose :is(#section-appendix,#section-附录){border-top:1px solid var(--rule);padding-top:1.35em;margin-top:2.1em}
+.prose .trip{padding:15px 0 11px;border-block:1px solid var(--rule);font:500 .88rem/1.4 var(--sans);font-variant-numeric:tabular-nums}
+.trip-head,.trip-row,.trip-jump,.trip figcaption{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.trip-head{color:var(--muted)}
+.trip-pos,.trip-count{color:var(--link);font-weight:600}
+.trip-row{margin:8px 0 2px;min-height:60px}
+.trip-row button{background:var(--pale);border-radius:50%;width:38px;height:38px;flex:none;font-size:1.18rem;color:var(--link)}
+.trip-row button:disabled{opacity:.35;cursor:default}
+.trip-row output{text-align:center;font-size:1.05rem;color:var(--ink)}
+.trip-rail{position:relative;height:32px}
+.trip-rail>div{height:100%;display:grid;grid-template-columns:repeat(33,1fr);gap:3px;align-items:center}
+.trip-rail i{background:var(--rule);height:9px;border-radius:2px}
+.trip-rail i.item{height:17px}
+.trip-rail i.past{background:var(--link);opacity:.48}
+.trip-rail i.now{height:24px;background:var(--link)}
+.trip-rail input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.trip-rail:focus-within{outline:2px solid var(--link);outline-offset:2px}
+.trip-jump{color:var(--link);font-weight:500}
+.trip-jump button{padding:6px 0 10px}
+.trip-jump button[aria-pressed=true],.trip-jump button:hover{text-decoration:underline;text-underline-offset:4px}
+.trip figcaption{flex-wrap:wrap;font-size:.8rem}
+@media(max-width:520px){.trip-row{min-height:74px}.trip-row output{font-size:.95rem}.trip-rail>div{gap:2px}.trip figcaption{font-size:.74rem}}
+.prose table{width:100%;font-size:.94em;font-variant-numeric:tabular-nums}
+.prose :is(td,th):not(:first-child){text-align:right}
+.prose :is(td,th):first-child{text-align:left}
+.prose :is(td,th){padding-block:8px}
+.prose .interactive table{margin:14px 0 10px}
+.interactive tr.mark td{background:var(--pale);color:var(--link);font-weight:600}
+.interactive tr.mark td:first-child{box-shadow:inset 3px 0 var(--accent)}
+.prose .interactive,.prose .clicks{font:450 .94rem/1.5 var(--sans)}
+.picker{justify-content:flex-start;gap:8px 22px}
+.picker label{cursor:pointer;display:flex;align-items:center;gap:7px}
+.picker input{margin:0;width:16px;height:16px;accent-color:var(--link)}
+.prose figcaption{color:var(--muted);font:450 .88rem/1.55 var(--sans)}
+.clicks .bar{background:linear-gradient(to right,var(--ink) 0 14.7132%,var(--paper) 14.7132% calc(14.7132% + 3px),var(--accent) calc(14.7132% + 3px) 100%);height:16px;border-radius:3px;margin-bottom:7px}
+.clicks figcaption span::before{display:inline-block;content:"";background:var(--ink);width:8px;height:8px;margin-right:7px}
+.clicks figcaption span+span::before{background:var(--accent)}
+@media(max-width:600px){
+.prose table,.prose .interactive table{font:400 .81rem/1.4 var(--sans);display:table}
+.prose :is(td,th){padding:6px 4px}
+.prose .interactive table{font-size:.765rem}
+.prose .interactive :is(td,th):first-child{padding-left:7px}
+}
+@media print{.ws-lang,.picker,.masthead,.contents,.sample button,footer{display:none!important}.reading-layout{display:block}table,figure,pre{break-inside:avoid}}
+.ws-lang{float:right;font:500 .92rem var(--sans);color:var(--link)}

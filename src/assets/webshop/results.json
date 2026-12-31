@@ -1,0 +1,184 @@
+{
+  "archive": {
+    "test": {
+      "can_move_to_train": 39,
+      "choice_labels": 4339,
+      "distinct_goal_keys": 480,
+      "distinct_search_pairs": 690,
+      "movable_clicks": 237,
+      "reduced_candidate_rows": 625,
+      "searches": 708,
+      "steps": 5047,
+      "trajectories": 507
+    },
+    "train": {
+      "choice_labels": 8237,
+      "distinct_goal_keys": 973,
+      "distinct_search_pairs": 1382,
+      "reduced_candidate_rows": 1060,
+      "searches": 1421,
+      "steps": 9658,
+      "trajectories": 1010
+    },
+    "validation": {
+      "can_move_to_train": 15,
+      "choice_labels": 338,
+      "distinct_goal_keys": 53,
+      "distinct_search_pairs": 68,
+      "movable_clicks": 96,
+      "reduced_candidate_rows": 61,
+      "searches": 68,
+      "steps": 406,
+      "trajectories": 54
+    }
+  },
+  "cached_top1": {
+    "test": {
+      "all_queries": 113,
+      "any_match": 102,
+      "first_listed": 94,
+      "goals": 480,
+      "query_count": 708
+    },
+    "train": {
+      "all_queries": 281,
+      "any_match": 269,
+      "first_listed": 249,
+      "goals": 973,
+      "query_count": 1421
+    },
+    "validation": {
+      "all_queries": 21,
+      "any_match": 21,
+      "first_listed": 18,
+      "goals": 53,
+      "query_count": 68
+    }
+  },
+  "checks": "PASS: normalized search pairs (both fixes) and released choice labels match archive by split with multiplicity",
+  "choice_upper_bound_same_keys": 8570,
+  "dev_and_train_index_texts": 87,
+  "first_500_distinct": 500,
+  "instructions_retained": 12087,
+  "instructions_total": 12251,
+  "min_searches_per_trajectory": 1,
+  "missing_first_500_texts": 20,
+  "probes": {
+    "accumulation": 32,
+    "batch": 1,
+    "batch_visits_by_epoch": [
+      8237,
+      8237,
+      8237,
+      8237,
+      8237,
+      8237,
+      8237,
+      8237,
+      8237,
+      7937
+    ],
+    "beam_probe": "search[q0]",
+    "default_flags": {
+      "bart": true,
+      "image": true,
+      "mem": 0,
+      "softmax": true
+    },
+    "epochs": 10,
+    "first_group_sizes": [
+      1,
+      32,
+      32
+    ],
+    "missed_batch_visits": 300,
+    "pretrain_zero_kwargs": {
+      "image": 1,
+      "pretrain_bert": 0
+    },
+    "steps_budget": 2580,
+    "updates": 2580,
+    "use_pretrained_branch": true,
+    "zero_flags": {
+      "bart": true,
+      "image": true,
+      "mem": 0,
+      "softmax": true
+    }
+  },
+  "repeated_queried_keys": 118,
+  "revision": "64fa2a5c15c7daa698b9ac93f5bb5437b634c9bd",
+  "search": {
+    "both": {
+      "dev_pairs_in_train": 0,
+      "normalized_goal_intersections_train_dev_train_test_dev_test": [
+        0,
+        0,
+        0
+      ],
+      "test": 708,
+      "test_pairs_in_train": 0,
+      "train": 1421,
+      "validation": 68
+    },
+    "boundary": {
+      "dev_pairs_in_train": 0,
+      "normalized_goal_intersections_train_dev_train_test_dev_test": [
+        0,
+        0,
+        0
+      ],
+      "test": 704,
+      "test_pairs_in_train": 0,
+      "train": 1411,
+      "validation": 68
+    },
+    "raw": {
+      "dev_pairs_in_train": 68,
+      "normalized_goal_intersections_train_dev_train_test_dev_test": [
+        53,
+        0,
+        0
+      ],
+      "test": 708,
+      "test_pairs_in_train": 0,
+      "train": 1489,
+      "validation": 68
+    },
+    "released": {
+      "dev_pairs_in_train": 68,
+      "normalized_goal_intersections_train_dev_train_test_dev_test": [
+        53,
+        0,
+        0
+      ],
+      "test": 704,
+      "test_pairs_in_train": 0,
+      "train": 1479,
+      "validation": 68
+    }
+  },
+  "search_keys": 1506,
+  "synthetic_control": {
+    "represented_test_keys": 478,
+    "swap_list_sha256": "67e3d9a39596232cd792ae15070454b44fd6c587832773c02d55bc73339663e9",
+    "train_test_index_swaps": 62,
+    "train_trajectories_searches_clicks": [
+      1012,
+      1421,
+      9558
+    ],
+    "warning": "Deliberately fitted counterexample. Not the published order."
+  },
+  "test_and_train_index_texts": 34,
+  "two_largest_outside_click_counts": [
+    109,
+    84
+  ],
+  "whitespace": {
+    "example_suffix": "creamer by califia farms , and price lower than\u2026",
+    "keys": 11,
+    "pairs": 14,
+    "trajectories": 12
+  }
+}

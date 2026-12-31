@@ -1,9 +1,5 @@
 ---
 layout: base.njk
-pagination:
-  data: posts
-  size: 1
-  alias: post
 permalink: "{{ post.path }}"
 blog: true
 ---
@@ -14,10 +10,17 @@ blog: true
     <header class="lead">
       <div>
       <a class="back" href="/blog/">{{ icon('back') }} {{ '所有文章' if zh else 'All posts' }}</a>
+      {% if post.webshop %}
+      <a class="ws-lang" lang="{{ 'en' if zh else 'zh-CN' }}" href="{{ post.alternate }}">{{ 'English' if zh else '中文' }}</a>
+      {% endif %}
       <h1>{{ post.title | escape }}</h1>
       <div class="meta">
         <time datetime="{{ post.date }}">{{ post.date | articleDate }}</time>
+        {% if post.mainMinutes %}
+        <span>{% if zh %}正文 {{ post.mainMinutes }} 分钟 · 另附技术细节{% else %}{{ post.mainMinutes }} min read + appendix{% endif %}</span>
+        {% else %}
         <span>{{ post.minutes }} {{ '分钟阅读' if zh else 'min read' }}</span>
+        {% endif %}
         {% for tag in post.tags %}{% if tag != 'blog' %}<a href="/blog/#{{ tag | hash }}">#{{ tag | escape }}</a>{% endif %}{% endfor %}
       </div>
       </div>
@@ -29,7 +32,11 @@ blog: true
         <nav class="contents" aria-label="{{ '目录' if zh else 'On this page' }}">
           <strong>{{ '目录' if zh else 'On this page' }}</strong>
           {% for section in post.sections %}
+          {% if post.webshop and section.level == 3 and post.sections[loop.index0 - 1].level != 3 %}
+          <details class="subnav"><summary>{{ '技术细目' if zh else 'Technical sections' }}</summary>
+          {% endif %}
           <a href="#{{ section.id }}" class="level-{{ section.level }}">{{ section.label | escape }}</a>
+          {% if post.webshop and section.level == 3 and (loop.last or post.sections[loop.index].level != 3) %}</details>{% endif %}
           {% endfor %}
         </nav>
       </aside>
@@ -47,4 +54,8 @@ blog: true
     <button class="more" type="button" hidden>{{ '加载更多' if zh else 'Show more comments' }}</button>
   </section>
 </div>
+{% if post.webshop %}
+{% include "webshop.njk" %}
+<script src="/assets/webshop/reader.js" defer></script>
+{% endif %}
 <script src="/assets/comments.js" defer></script>
